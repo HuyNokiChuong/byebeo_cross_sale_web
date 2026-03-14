@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conversion Pilot Console</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell">
+      <header class="hero">
+        <p class="kicker">Personalized Commerce</p>
+        <h1>Conversion Pilot Console</h1>
+        <p class="subtitle">End-user-facing recommendation experience backed by your live API.</p>
+      </header>
+
+      <section class="panel panel-form">
+        <div class="panel-head">
+          <h2>BigQuery Setup (Order Line)</h2>
+          <div class="row gap-8">
+            <button class="ghost" id="bq-load-status" type="button">Refresh status</button>
+            <button class="ghost" id="bq-reload" type="button">Reload model</button>
+          </div>
+        </div>
+
+        <form id="bigquery-form">
+          <div class="grid">
+            <label>
+              Project ID
+              <input name="project" type="text" placeholder="my-gcp-project" />
+            </label>
+            <label>
+              Table (bắt buộc)
+              <input name="table" type="text" placeholder="my-gcp-project.analytics.order_line" />
+            </label>
+            <label>
+              User ID column
+              <input name="user_id_column" type="text" value="user_id" />
+            </label>
+            <label>
+              Order ID column
+              <input name="order_id_column" type="text" value="order_id" />
+            </label>
+            <label>
+              SKU column
+              <input name="sku_id_column" type="text" value="sku_id" />
+            </label>
+            <label>
+              Time column
+              <input name="order_time_column" type="text" value="order_time" />
+            </label>
+            <label>
+              Qty column
+              <input name="qty_column" type="text" value="qty" />
+            </label>
+            <label>
+              Lookback days
+              <input name="lookback_days" type="number" min="1" max="3650" value="365" />
+            </label>
+            <label>
+              Max rows
+              <input name="max_rows" type="number" min="1000" max="50000000" value="1000000" />
+            </label>
+            <label>
+              Location (optional)
+              <input name="location" type="text" placeholder="asia-southeast1" />
+            </label>
+            <label>
+              Auto reload
+              <select name="auto_reload">
+                <option value="true" selected>true</option>
+                <option value="false">false</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="primary" type="submit">Connect BigQuery</button>
+            <button class="ghost" id="bq-disable" type="button">Use local fallback</button>
+          </div>
+        </form>
+
+        <div class="meta-grid" style="margin-top: 10px">
+          <div><span>Backend</span><code id="bq-backend">-</code></div>
+          <div><span>Loaded</span><code id="bq-loaded">-</code></div>
+          <div><span>Rows</span><code id="bq-rows">-</code></div>
+          <div><span>Message</span><code id="bq-message">-</code></div>
+        </div>
+      </section>
+
+      <section class="panel panel-form">
+        <div class="panel-head">
+          <h2>Request Builder</h2>
+          <div class="row gap-8">
+            <button class="ghost" id="preset-cosmetics" type="button">Cosmetics preset</button>
+            <button class="ghost" id="preset-outfit" type="button">Outfit preset</button>
+            <button class="ghost" id="preset-fmcg" type="button">Consumer preset</button>
+          </div>
+        </div>
+
+        <form id="recommendation-form">
+          <div class="grid">
+            <label>
+              Channel
+              <select name="channel">
+                <option value="web">web</option>
+                <option value="app">app</option>
+              </select>
+            </label>
+            <label>
+              Placement
+              <select name="placement">
+                <option value="home">home</option>
+                <option value="plp">plp</option>
+                <option value="pdp" selected>pdp</option>
+                <option value="cart">cart</option>
+                <option value="checkout">checkout</option>
+                <option value="post_purchase">post_purchase</option>
+              </select>
+            </label>
+            <label>
+              Strategy
+              <select name="strategy">
+                <option value="cross_sell" selected>cross_sell</option>
+                <option value="upsell">upsell</option>
+                <option value="personalized">personalized</option>
+                <option value="similar">similar</option>
+              </select>
+            </label>
+            <label>
+              Limit
+              <input name="limit" type="number" min="1" max="24" value="8" />
+            </label>
+            <label>
+              User ID (optional)
+              <input name="user_id" type="text" value="u1" />
+            </label>
+            <label>
+              Device ID
+              <input name="device_id" type="text" value="d1" />
+            </label>
+            <label>
+              Source SKU
+              <input name="sku_id" type="text" value="sku_cleanser_01" />
+            </label>
+            <label>
+              Category
+              <input name="category_id" type="text" value="skincare" />
+            </label>
+            <label>
+              Cart Qty
+              <input name="cart_qty" type="number" min="1" value="1" />
+            </label>
+            <label>
+              Cart Price (VND)
+              <input name="cart_price" type="number" min="1" value="120000" />
+            </label>
+            <label>
+              Price Band
+              <select name="price_band">
+                <option value="low">low</option>
+                <option value="mid" selected>mid</option>
+                <option value="high">high</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="primary" type="submit">Get Recommendations</button>
+            <button class="ghost" id="seed-traffic" type="button">Auto Seed 20 sessions</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel-meta">
+        <h2>Session</h2>
+        <div class="meta-grid">
+          <div><span>Request ID</span><code id="meta-request-id">-</code></div>
+          <div><span>Tracking Token</span><code id="meta-tracking">-</code></div>
+          <div><span>Model</span><code id="meta-model">-</code></div>
+          <div><span>Bucket</span><code id="meta-bucket">-</code></div>
+        </div>
+      </section>
+
+      <section class="panel panel-results">
+        <div class="panel-head">
+          <h2>Recommendations</h2>
+          <span id="result-count">0 items</span>
+        </div>
+        <div id="results" class="cards"></div>
+      </section>
+
+      <section class="panel panel-log">
+        <div class="panel-head">
+          <h2>Realtime Log</h2>
+          <button class="ghost" id="clear-log" type="button">Clear</button>
+        </div>
+        <pre id="log"></pre>
+      </section>
+    </main>
+
+    <template id="card-template">
+      <article class="card">
+        <h3 class="sku"></h3>
+        <p class="score"></p>
+        <p class="price"></p>
+        <p class="reasons"></p>
+        <div class="card-actions">
+          <button data-event="impression" type="button">Impression</button>
+          <button data-event="click" type="button">Click</button>
+          <button data-event="add_to_cart" type="button">Add Cart</button>
+          <button data-event="purchase" type="button">Purchase</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>
